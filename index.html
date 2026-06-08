@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de Boda - Alba & Beja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fuentes originales: Playfair Display para títulos y Montserrat para cuerpo -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CONFIGURACIÓN BASE Y RECORRIDO FLUIDO */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #FDFBF7; /* Crema suave original */
+            color: #1A1A1A;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* NAVEGACIÓN FIJA GOURMET ADAPTADA */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.98);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 12px 0;
+        }
+
+        .nav-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #1A1A1A;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4A4A4A;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C5A059;
+        }
+
+        /* SECCIONES OPTIMIZADAS PARA MÓVIL */
+        section {
+            min-height: calc(100vh - 50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px 60px 20px;
+            position: relative;
+        }
+
+        .section-content {
+            max-width: 600px; /* Ancho de lectura ideal para móvil */
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* DISEÑOS DE FONDO SUTILES SIN IMÁGENES */
+        section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.04) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* TIPOGRAFÍA ORIGINAL ADAPTADA A MÓVIL */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #1A1A1A;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #1A1A1A;
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 12px;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #C5A059;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4A4A4A;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            color: #C5A059;
+            text-align: center;
+        }
+
+        /* DETALLES DE ACENTO */
+        .gold-divider {
+            width: 80px;
+            height: 1px;
+            background-color: #C5A059;
+            margin: 20px auto;
+        }
+
+        /* COMPONENTES DE DISEÑO EN COLUMNA ÚNICA PARA MÓVIL */
+        .single-column-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .tiled-box {
+            background-color: #ffffff;
+            padding: 30px 25px;
+            border-radius: 4px;
+            border-left: 3px solid #C5A059;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            width: 100%;
+        }
+
+        /* Caja destacada para panceta/platos individuales (antiguo bleed layout) */
+        .highlighted-box {
+            background-color: #ffffff;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            border-radius: 4px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .highlighted-box h3 {
+            margin-bottom: 5px;
+        }
+
+        .highlighted-box .box-icon {
+            font-size: 28px;
+            color: #C5A059;
+            margin-bottom: 15px;
+        }
+
+        /* Listas con icono */
+        .bullet-list ul {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 25px;
+        }
+
+        .bullet-list i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: #C5A059;
+            font-size: 22px;
+        }
+
+        /* SECCIÓN INICIO */
+        #inicio {
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        #inicio h1 {
+            font-size: 56px;
+        }
+
+        /* SECCIÓN DESPEDIDA */
+        #despedida {
+            text-align: center;
+        }
+
+        #despedida h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #1A1A1A;
+            margin-bottom: 15px;
+        }
+
+        /* SOPORTE PARA PANTALLAS UN POCO MÁS GRANDES (TABLETS) */
+        @media (min-width: 601px) {
+            .section-content {
+                max-width: 650px;
+            }
+            h1 {
+                font-size: 64px;
+            }
+            #inicio h1 {
+                font-size: 72px;
+            }
+            .section-title {
+                font-size: 38px;
+            }
+            p, li {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN FIJA -->
+    <nav>
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">A & B</a>
+            <ul class="nav-links">
+                <li><a href="#entradas">Entradas</a></li>
+                <li><a href="#principales">Principales</a></li>
+                <li><a href="#postre">Postre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. BIENVENIDA -->
+    <section id="inicio">
+        <div class="section-content">
+            <p class="subtitle" style="margin-bottom: 15px;">Bienvenidos a la celebración</p>
+            <h1>Alba & Beja</h1>
+            <div class="gold-divider" style="width: 120px;"></div>
+            <p style="font-size: 16px; letter-spacing: 4px; text-transform: uppercase;">Menú de Boda</p>
+        </div>
+    </section>
+
+    <!-- 2. NUESTRA HISTORIA -->
+    <section id="historia">
+        <div class="section-content">
+            <h2 class="section-title">Calidad y Tradición</h2>
+            <div class="single-column-flow" style="text-align: center;">
+                <div style="padding: 10px 0;">
+                    <i class="fa-solid fa-wine-glass" style="font-size: 32px; color: #C5A059; margin-bottom: 20px;"></i>
+                    <h3 style="color: #1A1A1A; font-family: 'Playfair Display', serif; margin-bottom: 15px;">Nuestra Historia en la Mesa</h3>
+                    <p style="margin-bottom: 15px;">Nuestra propuesta gastronómica se centra en la pureza de los ingredientes y el respeto por el producto.</p>
+                    <p>Hoy celebramos no solo nuestra unión, sino el placer de compartir los mejores cortes y sabores con las personas que más queremos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ENTRADAS -->
+    <section id="entradas">
+        <div class="section-content">
+            <p class="subtitle" style="margin-bottom: 5px;">Para comenzar...</p>
+            <h2 class="section-title">Las Entradas</h2>
+            <div class="single-column-flow" style="margin-bottom: 35px;">
+                <!-- Nueva entrada: Las Gildas -->
+                <div class="tiled-box">
+                    <h3>Las Gildas</h3>
+                    <p style="margin-bottom: 10px;">• <strong>Gilda de boquerón:</strong> Un bocado fresco y marino con su toque tradicional de aceituna y piparra.</p>
+                    <p>• <strong>Gilda de cecina:</strong> Una reinterpretación gourmet, salada y profunda con embutido curado de primerísima calidad.</p>
+                </div>
+                <!-- Entradas anteriores -->
+                <div class="tiled-box">
+                    <h3>Los Chorizos</h3>
+                    <p style="margin-bottom: 10px;">• <strong>A la sidra:</strong> Preparación suave y tradicional (sin alcohol).</p>
+                    <p>• <strong>Criollo Argentino:</strong> Auténtico sabor rioplatense con chimichurri casero.</p>
+                </div>
+                <div class="tiled-box">
+                    <h3>Morcilla de Cebolla</h3>
+                    <p>Nuestra morcilla artesanal, equilibrada y suave, ideal para abrir el apetito antes de los platos principales.</p>
+                </div>
+            </div>
+
+            <!-- Panceta montadito (Actualizada a Panceta Koreana con Gochujang) -->
+            <div class="highlighted-box">
+                <div class="box-icon">
+                    <i class="fa-solid fa-bread-slice"></i>
+                </div>
+                <h3>Panceta Koreana</h3>
+                <p class="subtitle" style="margin-bottom: 15px; font-size: 18px;">En Montadito</p>
+                <p>Un bocado crujiente y meloso de panceta marinada con gochujang, servido sobre pan artesanal tostado. La sencillez de la perfección.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CORTES DE AUTOR -->
+    <section id="cortes">
+        <div class="section-content">
+            <h2 class="section-title">Cortes de Autor</h2>
+            <div class="single-column-flow">
+                <!-- Entraña Madurada en su caja dedicada -->
+                <div class="tiled-box">
+                    <h3><i class="fa-solid fa-fire-burner" style="color: #C5A059; margin-right: 12px;"></i>Entraña Madurada</h3>
+                    <p style="margin-top: 10px;">Selección de Black Angus Irlandés, madurado para potenciar su jugosidad y de extrema ternura.</p>
+                </div>
+                
+                <!-- Nueva Sección de Steak Tartar con sus 2 variedades -->
+                <div class="highlighted-box" style="text-align: left;">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <i class="fa-solid fa-knife" style="font-size: 32px; color: #C5A059;"></i>
+                    </div>
+                    <h3 style="text-align: center;">Steak Tartar</h3>
+                    <div class="gold-divider" style="margin: 15px auto;"></div>
+                    <p style="margin-bottom: 15px; text-align: center; font-style: italic;">Carne noble picada minuciosamente a cuchillo y aliñada al momento:</p>
+                    <div style="margin-top: 15px;">
+                        <p style="margin-bottom: 10px;">• <strong>Steak Tartar de Solomillo:</strong> De textura extremadamente suave, aliño clásico equilibrado y un sabor profundo y tradicional.</p>
+                        <p>• <strong>Steak Tartar de Salchichón:</strong> Una alternativa atrevida y deliciosa que aprovecha el toque curado y las especias del embutido premium.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PRINCIPALES -->
+    <section id="principales">
+        <div class="section-content">
+            <p class="subtitle" style="margin-bottom: 5px;">El plato fuerte</p>
+            <h2 class="section-title">Principales</h2>
+            <div class="single-column-flow" style="margin-bottom: 35px;">
+                <div class="tiled-box">
+                    <h3>Burguer Especial</h3>
+                    <p>Hecha con <strong>chuleta madurada 30 días</strong>, bacon de angus, queso cheddar madurado y cebolla a la brasa.</p>
+                </div>
+                <div class="tiled-box">
+                    <h3>Tira de Asado</h3>
+                    <p>El corte rey de la parrilla: <strong>Black Angus Irlandés madurado</strong>. Cocinado a fuego lento para una textura incomparable.</p>
+                </div>
+            </div>
+
+            <!-- El origen: Black angus -->
+            <div class="highlighted-box" style="text-align: left;">
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <i class="fa-solid fa-cow" style="font-size: 32px; color: #C5A059;"></i>
+                </div>
+                <h3 style="text-align: center;">El Origen: Black Angus</h3>
+                <div class="gold-divider" style="margin: 15px auto;"></div>
+                <p style="margin-bottom: 15px;">Utilizamos exclusivamente carne de vacuno <strong>Black Angus Irlandés</strong>, reconocida por su infiltración y sabor profundo.</p>
+                <p>Cada pieza ha pasado por un proceso de maduración óptimo para garantizar la máxima calidad en vuestro plato.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. POSTRE -->
+    <section id="postre">
+        <div class="section-content">
+            <p class="subtitle" style="margin-bottom: 5px;">El final dulce</p>
+            <h2 class="section-title">El Postre</h2>
+            <div class="highlighted-box">
+                <div class="box-icon">
+                    <i class="fa-solid fa-ice-cream"></i>
+                </div>
+                <h3>Coulant de Chocolate Negro</h3>
+                <div class="gold-divider" style="margin: 15px auto;"></div>
+                <p>Un corazón fundente acompañado de helado artesanal de Kinder, el equilibrio perfecto para cerrar el banquete.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. DESPEDIDA -->
+    <section id="despedida">
+        <div class="section-content">
+            <h2>¡Buen provecho!</h2>
+            <p class="subtitle" style="margin-top: 15px;">Con todo nuestro cariño,</p>
+            <p style="font-size: 30px; font-family: 'Playfair Display', serif; color: #1A1A1A; margin-top: 10px;">Alba & Beja</p>
+            <div style="margin-top: 40px; opacity: 0.6;">
+                <i class="fa-solid fa-heart" style="color: #C5A059; font-size: 28px;"></i>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
